@@ -10,6 +10,14 @@ use App\Http\Controllers\EmployeeRegisterController;
 
 
 
+// TEMPORARY - Show last Laravel error
+Route::get('/debug-error-k9x2m', function () {
+    $logFile = storage_path('logs/laravel.log');
+    if (!file_exists($logFile)) return 'No log file found at: ' . $logFile;
+    $lines = array_slice(file($logFile), -80);
+    return '<pre style="white-space:pre-wrap;word-break:break-all;">' . htmlspecialchars(implode('', $lines)) . '</pre>';
+});
+
 // TEMPORARY - File upload test
 Route::get('/test-upload-k9x2m', function () {
     return '<form method="POST" enctype="multipart/form-data" action="/test-upload-k9x2m">
